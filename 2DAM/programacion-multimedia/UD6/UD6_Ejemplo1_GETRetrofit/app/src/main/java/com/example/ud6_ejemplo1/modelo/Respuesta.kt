@@ -8,3 +8,9 @@ data class Respuesta(
     @SerialName(value = "results")
     val resultados: List<Personaje>
 )
+
+@Serializable
+data class RespuestaNave(
+    @SerialName(value = "results")
+    val resultados: List<Nave>
+)

@@ -23,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ud6_ejemplo1.modelo.Respuesta
+import com.example.ud6_ejemplo1.modelo.RespuestaNave
 import com.example.ud6_ejemplo1.ui.StarwarsUIState
 import com.example.ud6_ejemplo1.ui.StarwarsViewModel
 import com.example.ud6_ejemplo1.ui.theme.Ud6_Ejemplo1Theme
@@ -56,7 +57,13 @@ fun PantallaDatos(
             respuesta = starwarsUIState.respuesta,
             modifier = modifier.fillMaxWidth()
         )
-        is StarwarsUIState.Error -> PantallaError (modifier = modifier.fillMaxWidth())
+
+        is StarwarsUIState.ExitoNave -> PantallaExitoNave(
+            respuesta = starwarsUIState.respuesta,
+            modifier = modifier.fillMaxWidth()
+        )
+
+        is StarwarsUIState.Error -> PantallaError(modifier = modifier.fillMaxWidth())
     }
 }
 
@@ -82,20 +89,47 @@ fun PantallaError(modifier: Modifier = Modifier) {
 fun PantallaExito(
     respuesta: Respuesta,
     modifier: Modifier = Modifier
-){
+) {
     LazyColumn(modifier = modifier) {
         items(respuesta.resultados) { personaje ->
             Box(
                 modifier = Modifier.padding(8.dp)
-            ){
+            ) {
                 Column(
-                    modifier= Modifier.fillMaxWidth()
-                ){
+                    modifier = Modifier.fillMaxWidth()
+                ) {
                     Text(
                         text = personaje.nombre
                     )
                     Text(
                         text = personaje.genero
+                    )
+                    HorizontalDivider()
+                }
+
+            }
+        }
+    }
+}
+
+@Composable
+fun PantallaExitoNave(
+    respuesta: RespuestaNave,
+    modifier: Modifier = Modifier
+) {
+    LazyColumn(modifier = modifier) {
+        items(respuesta.resultados) { nave ->
+            Box(
+                modifier = Modifier.padding(8.dp)
+            ) {
+                Column(
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = nave.nombre
+                    )
+                    Text(
+                        text = nave.longitud
                     )
                     HorizontalDivider()
                 }
