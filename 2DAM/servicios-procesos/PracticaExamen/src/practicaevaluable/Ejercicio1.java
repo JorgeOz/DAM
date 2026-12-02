@@ -46,6 +46,9 @@ public class Ejercicio1 {
 
 	public static void main(String[] args) throws InterruptedException {
 
+		System.out.println("\nPRÁCTICA EVALUABLE - Ejercicio 1");
+		System.out.println("==================================\n");
+		
 		Random random = new Random();
 
 		// Array de 2000 enteros entre 1 y 100
