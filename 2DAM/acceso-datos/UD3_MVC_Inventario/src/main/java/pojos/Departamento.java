@@ -3,24 +3,24 @@ package pojos;
 import java.util.Objects;
 
 public class Departamento {
-	
+
 	// Atributos acorde al nombre de las columnas de la BD
 	private Integer iddepartamento;
 	private String nombre;
-	
+
 	// Constructor (Superclase)
 	public Departamento() {
 		super();
 		// TODO Auto-generated constructor stub
 	}
-	
+
 	// Constructor (Campos)
 	public Departamento(Integer iddepartamento, String nombre) {
 		super();
 		this.iddepartamento = iddepartamento;
 		this.nombre = nombre;
 	}
-	
+
 	// Getters & Setters
 	public Integer getIddepartamento() {
 		return iddepartamento;
@@ -29,11 +29,11 @@ public class Departamento {
 	public void setIddepartamento(Integer iddepartamento) {
 		this.iddepartamento = iddepartamento;
 	}
-	
+
 	public String getNombre() {
 		return nombre;
 	}
-	
+
 	public void setNombre(String nombre) {
 		this.nombre = nombre;
 	}

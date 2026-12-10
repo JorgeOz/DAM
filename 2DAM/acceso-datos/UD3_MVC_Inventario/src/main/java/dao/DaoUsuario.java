@@ -226,65 +226,65 @@ public class DaoUsuario extends DaoGenerico<Usuario, Integer> {
 			ConexionJdbc.cerrar(pstm);
 		}
 	}
-	
+
 	// testUsuario() --> La usamos en Ejercicio5_2_testValidarUsuario
 	public boolean testUsuario(String nombreUsuario, String password) throws BusinessException {
 		Connection con = ConexionJdbc.getConnection();
 		PreparedStatement pstm = null;
 		ResultSet rs = null;
 		Boolean result = false;
-		
+
 		try {
 			String sql = "SELECT idusuario FROM usuario WHERE username=? AND password=?";
 			pstm = con.prepareStatement(sql, ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
 			pstm.setString(1, nombreUsuario);
 			pstm.setString(2, password);
 			rs = pstm.executeQuery();
-			
-			if(rs.first()) {
+
+			if (rs.first()) {
 				result = true;
 			} else {
 				result = false;
 			}
-			
-			return result;		
-		} catch(SQLException e) {
+
+			return result;
+		} catch (SQLException e) {
 			throw new BusinessException("Error al consultar");
 		} finally {
 			ConexionJdbc.cerrar(pstm);
 		}
 	}
-	
+
 	// consultarUsuario() --> La usamos en Ejercicio5_3_consultarUsuario
 	public String buscarDepartamentoGrupo(int id_usuario) throws BusinessException {
 		Connection con = ConexionJdbc.getConnection();
 		PreparedStatement pstm = null;
 		ResultSet rs = null;
 		String result = null;
-		
+
 		try { // Usuario u = buscarPorId(id_usuario) --> Se puede hacer así
 			String sql = "SELECT * FROM usuario WHERE idusuario=?";
 			pstm = con.prepareStatement(sql, ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
 			pstm.setInt(1, id_usuario);
 			rs = pstm.executeQuery();
-			
-			if(rs.first()) {
-				if(rs.getInt("tipo") == 1) { // Profesor --> Consulto departamento
+
+			if (rs.first()) {
+				if (rs.getInt("tipo") == 1) { // Profesor --> Consulto departamento
 					sql = "SELECT nombre FROM departamento WHERE iddepartamento=?";
 					pstm = con.prepareStatement(sql, ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
 					pstm.setInt(1, rs.getInt("departamento"));
 					rs = pstm.executeQuery();
-					if(rs.first()) {
+					if (rs.first()) {
 						result = rs.getString(1);
 					} else {
 						throw new BusinessException("Error al buscar departamento");
 					}
-				} else if(rs.getInt("tipo") == 2) { // Alumno --> Consulto grupo
+				} else if (rs.getInt("tipo") == 2) { // Alumno --> Consulto grupo
 					sql = "SELECT nombre FROM grupo WHERE idgrupo=?";
 					pstm = con.prepareStatement(sql, ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
 					pstm.setString(1, rs.getString("grupo"));
 					rs = pstm.executeQuery();
-					if(rs.first()) {
+					if (rs.first()) {
 						result = rs.getString(1);
 					} else {
 						throw new BusinessException("Error al buscar grupo");
@@ -295,9 +295,9 @@ public class DaoUsuario extends DaoGenerico<Usuario, Integer> {
 			} else {
 				throw new BusinessException("El usuario no existe");
 			}
-			
-			return result;				
-		} catch(SQLException e) {
+
+			return result;
+		} catch (SQLException e) {
 			throw new BusinessException("Error al consultar");
 		} finally {
 			ConexionJdbc.cerrar(pstm);

@@ -3,7 +3,7 @@ package pojos;
 import java.util.Date;
 
 public class Articulo {
-	
+
 	private Integer idArticulo;
 	private String numserie;
 	private String estado;
@@ -16,13 +16,13 @@ public class Articulo {
 	private Integer espacio;
 	private Integer dentrode;
 	private String observaciones;
-	
-	public Articulo() {}
-	
-	public Articulo(Integer idArticulo, String numserie, String estado,
-			Date fechaalta, Date fechabaja, Integer usuarioalta, Integer usuariobaja,
-			Integer modelo, Integer departamento, Integer espacio, Integer dentrode,
-			String observaciones) {
+
+	public Articulo() {
+	}
+
+	public Articulo(Integer idArticulo, String numserie, String estado, Date fechaalta, Date fechabaja,
+			Integer usuarioalta, Integer usuariobaja, Integer modelo, Integer departamento, Integer espacio,
+			Integer dentrode, String observaciones) {
 		super();
 		this.idArticulo = idArticulo;
 		this.numserie = numserie;
@@ -37,8 +37,6 @@ public class Articulo {
 		this.dentrode = dentrode;
 		this.observaciones = observaciones;
 	}
-
-	
 
 	public Integer getIdArticulo() {
 		return idArticulo;
@@ -138,13 +136,10 @@ public class Articulo {
 
 	@Override
 	public String toString() {
-		return "Articulo [idArticulo=" + idArticulo + ", numserie=" + numserie
-				+ ", estado=" + estado + ", fechaalta=" + fechaalta
-				+ ", fechabaja=" + fechabaja + ", usuarioalta=" + usuarioalta
-				+ ", usuariobaja=" + usuariobaja + ", modelo=" + modelo
-				+ ", departamento=" + departamento + ", espacio=" + espacio
-				+ ", dentrode=" + dentrode + ", observaciones=" + observaciones
-				+ "]";
+		return "Articulo [idArticulo=" + idArticulo + ", numserie=" + numserie + ", estado=" + estado + ", fechaalta="
+				+ fechaalta + ", fechabaja=" + fechabaja + ", usuarioalta=" + usuarioalta + ", usuariobaja="
+				+ usuariobaja + ", modelo=" + modelo + ", departamento=" + departamento + ", espacio=" + espacio
+				+ ", dentrode=" + dentrode + ", observaciones=" + observaciones + "]";
 	}
 
 	@Override
@@ -155,16 +150,12 @@ public class Articulo {
 		result = prime * result + departamento;
 		result = prime * result + espacio;
 		result = prime * result + ((estado == null) ? 0 : estado.hashCode());
-		result = prime * result
-				+ ((fechaalta == null) ? 0 : fechaalta.hashCode());
-		result = prime * result
-				+ ((fechabaja == null) ? 0 : fechabaja.hashCode());
+		result = prime * result + ((fechaalta == null) ? 0 : fechaalta.hashCode());
+		result = prime * result + ((fechabaja == null) ? 0 : fechabaja.hashCode());
 		result = prime * result + idArticulo;
 		result = prime * result + modelo;
-		result = prime * result
-				+ ((numserie == null) ? 0 : numserie.hashCode());
-		result = prime * result
-				+ ((observaciones == null) ? 0 : observaciones.hashCode());
+		result = prime * result + ((numserie == null) ? 0 : numserie.hashCode());
+		result = prime * result + ((observaciones == null) ? 0 : observaciones.hashCode());
 		result = prime * result + usuarioalta;
 		result = prime * result + usuariobaja;
 		return result;
@@ -220,7 +211,5 @@ public class Articulo {
 			return false;
 		return true;
 	}
-	
-	
 
 }

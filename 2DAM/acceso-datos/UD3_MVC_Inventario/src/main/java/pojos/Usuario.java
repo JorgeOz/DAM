@@ -16,10 +16,9 @@ public class Usuario {
 	private String codPostal;
 	private String email;
 	private String telefono;
-	
-	public Usuario(){}
-	
-	
+
+	public Usuario() {
+	}
 
 	public Usuario(Integer idUsuario, String userName, String password, Integer tipo, Integer rol, String grupo,
 			Integer departamento, String nombre, String apellido1, String apellido2, String domicilio, String poblacion,
@@ -42,12 +41,9 @@ public class Usuario {
 		this.telefono = telefono;
 	}
 
-
-
 	public Integer getIdUsuario() {
 		return idUsuario;
 	}
-	
 
 	public void setIdUsuario(Integer idUsuario) {
 		this.idUsuario = idUsuario;
@@ -165,6 +161,4 @@ public class Usuario {
 		this.telefono = telefono;
 	}
 
-	
 }
-

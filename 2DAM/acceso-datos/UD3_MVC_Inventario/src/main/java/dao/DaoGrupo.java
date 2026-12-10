@@ -31,7 +31,7 @@ public class DaoGrupo extends DaoGenerico<Grupo, String> {
 			pstm.setString(2, g.getNombre());
 			pstm.executeUpdate();
 
-		} catch(SQLException e) {
+		} catch (SQLException e) {
 			e.printStackTrace();
 			throw new BusinessException("ERROR AL INSERTAR");
 		} finally {
@@ -59,7 +59,7 @@ public class DaoGrupo extends DaoGenerico<Grupo, String> {
 				throw new BusinessException("ELEMENTO NO ENCONTRADO");
 			}
 
-		} catch(SQLException e) {
+		} catch (SQLException e) {
 			e.printStackTrace();
 			throw new BusinessException("ERROR AL ACTUALIZAR");
 		} finally {
@@ -86,7 +86,7 @@ public class DaoGrupo extends DaoGenerico<Grupo, String> {
 				throw new BusinessException("ELEMENTO NO ENCONTRADO");
 			}
 
-		} catch(SQLException e) {
+		} catch (SQLException e) {
 			e.printStackTrace();
 			throw new BusinessException("ERROR AL BORRAR");
 		} finally {
@@ -125,7 +125,7 @@ public class DaoGrupo extends DaoGenerico<Grupo, String> {
 				result.setNombre(rs.getString("nombre"));
 			}
 
-		} catch(SQLException e) {
+		} catch (SQLException e) {
 			e.printStackTrace();
 			throw new BusinessException("ERROR AL CONSULTAR");
 		} finally {
@@ -159,7 +159,7 @@ public class DaoGrupo extends DaoGenerico<Grupo, String> {
 				result.add(g);
 			}
 
-		} catch(SQLException e) {
+		} catch (SQLException e) {
 			e.printStackTrace();
 			throw new BusinessException("ERROR AL CONSULTAR");
 		} finally {

@@ -10,7 +10,8 @@ import java.util.List;
 import pojos.TipoUsuario;
 import jdbc.ConexionJdbc;
 import excepciones.BusinessException;
-public class DaoTipoUsuario  extends DaoGenerico<TipoUsuario, Integer>{
+
+public class DaoTipoUsuario extends DaoGenerico<TipoUsuario, Integer> {
 	public final static Integer PROFESOR = 1;
 	public final static Integer ALUMNO = 2;
 	public final static Integer PAS = 3;
@@ -20,19 +21,19 @@ public class DaoTipoUsuario  extends DaoGenerico<TipoUsuario, Integer>{
 		Connection con = ConexionJdbc.getConnection();
 		PreparedStatement pstm = null;
 		ResultSet rs = null;
-		try{
+		try {
 			String sql = "SELECT * FROM tipousuario WHERE idtipousuario = ?";
 			pstm = con.prepareStatement(sql);
 			pstm.setInt(1, id);
 			rs = pstm.executeQuery();
-			if(rs.first()){
+			if (rs.first()) {
 				result = new TipoUsuario(id, rs.getString("nombre"));
 			}
 			return result;
-			
-		} catch (SQLException e){
+
+		} catch (SQLException e) {
 			throw new BusinessException("Error al consultar");
-		} finally{
+		} finally {
 			ConexionJdbc.cerrar(pstm);
 		}
 	}
@@ -43,18 +44,18 @@ public class DaoTipoUsuario  extends DaoGenerico<TipoUsuario, Integer>{
 		Connection con = ConexionJdbc.getConnection();
 		PreparedStatement pstm = null;
 		ResultSet rs = null;
-		try{
+		try {
 			String sql = "SELECT * FROM tipousuario ORDER BY idtipousuario";
 			pstm = con.prepareStatement(sql);
 			rs = pstm.executeQuery();
-			while(rs.next()){
+			while (rs.next()) {
 				TipoUsuario t = new TipoUsuario(rs.getInt("idtipousuario"), rs.getString("nombre"));
 				result.add(t);
 			}
 			return result;
-		} catch (SQLException e){
+		} catch (SQLException e) {
 			throw new BusinessException("Error al consultar");
-		} finally{
+		} finally {
 			ConexionJdbc.cerrar(pstm);
 		}
 	}

@@ -8,27 +8,30 @@ public class Salida {
 	private Integer usuario;
 	private Integer articulo;
 	private LocalDateTime fechaSalida;
-	//private  Date fechaSalida;
-	//private Date fechaDevolucion;
+	// private Date fechaSalida;
+	// private Date fechaDevolucion;
 	private LocalDateTime fechaDevolucion;
-	
-	public Salida(){}
 
-	/*LOCAL DATETIME
-	 */ public Salida(Integer idSalida, Integer idUsuario, Integer idArticulo,	LocalDateTime fechaSalida, LocalDateTime fechaDevolucion) {
+	public Salida() {
+	}
+
+	/*
+	 * LOCAL DATETIME
+	 */ public Salida(Integer idSalida, Integer idUsuario, Integer idArticulo, LocalDateTime fechaSalida,
+			LocalDateTime fechaDevolucion) {
 		this.idSalida = idSalida;
 		this.usuario = idUsuario;
 		this.articulo = idArticulo;
 		this.fechaSalida = fechaSalida;
 		this.fechaDevolucion = fechaDevolucion;
 	}
-/*	public Salida(Integer idSalida, Integer idUsuario, Integer idArticulo,	Date fechaSalida, Date fechaDevolucion) {
-		this.idSalida = idSalida;
-		this.usuario = idUsuario;
-		this.articulo = idArticulo;
-		this.fechaSalida = fechaSalida;
-		this.fechaDevolucion = fechaDevolucion;
-	}*/
+
+	/*
+	 * public Salida(Integer idSalida, Integer idUsuario, Integer idArticulo, Date
+	 * fechaSalida, Date fechaDevolucion) { this.idSalida = idSalida; this.usuario =
+	 * idUsuario; this.articulo = idArticulo; this.fechaSalida = fechaSalida;
+	 * this.fechaDevolucion = fechaDevolucion; }
+	 */
 	public Integer getIdSalida() {
 		return idSalida;
 	}
@@ -68,29 +71,23 @@ public class Salida {
 	public void setFechaDevolucion(LocalDateTime fechaDevolucion) {
 		this.fechaDevolucion = fechaDevolucion;
 	}
-/*
-	public Date getFechaSalida() {
-		return fechaSalida;
-	}
 
-	public void setFechaSalida(Date fechaSalida) {
-		this.fechaSalida = fechaSalida;
-	}
-
-	public Date getFechaDevolucion() {
-		return fechaDevolucion;
-	}
-
-	public void setFechaDevolucion(Date fechaDevolucion) {
-		this.fechaDevolucion = fechaDevolucion;
-	}
-	*/
+	/*
+	 * public Date getFechaSalida() { return fechaSalida; }
+	 * 
+	 * public void setFechaSalida(Date fechaSalida) { this.fechaSalida =
+	 * fechaSalida; }
+	 * 
+	 * public Date getFechaDevolucion() { return fechaDevolucion; }
+	 * 
+	 * public void setFechaDevolucion(Date fechaDevolucion) { this.fechaDevolucion =
+	 * fechaDevolucion; }
+	 */
 	@Override
 	public int hashCode() {
 		final int prime = 31;
 		int result = 1;
-		result = prime * result
-				+ ((idSalida == null) ? 0 : idSalida.hashCode());
+		result = prime * result + ((idSalida == null) ? 0 : idSalida.hashCode());
 		return result;
 	}
 
@@ -113,9 +110,8 @@ public class Salida {
 
 	@Override
 	public String toString() {
-		return "Salida [idSalida=" + idSalida + ", idUsuario=" + usuario
-				+ ", idArticulo=" + articulo + ", fechaSalida=" + fechaSalida
-				+ ", fechaDevolucion=" + fechaDevolucion + "]";
+		return "Salida [idSalida=" + idSalida + ", idUsuario=" + usuario + ", idArticulo=" + articulo + ", fechaSalida="
+				+ fechaSalida + ", fechaDevolucion=" + fechaDevolucion + "]";
 	}
 
 }
