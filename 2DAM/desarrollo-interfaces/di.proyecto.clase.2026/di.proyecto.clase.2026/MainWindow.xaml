@@ -1,0 +1,141 @@
+﻿<mah:MetroWindow x:Class="di.proyecto.clase._2026.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+        xmlns:mat="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:flu="urn:fluent-ribbon"
+        xmlns:local="clr-namespace:di.proyecto.clase._2026"
+        mc:Ignorable="d"
+        TitleBarHeight="45"
+        WindowState="Maximized"
+        Loaded="MetroWindow_Loaded"
+        Title="DASHBOARD" Height="450" Width="800">
+
+    <mah:MetroWindow.RightWindowCommands>
+        <mah:WindowCommands>
+            <Button>
+                <mat:PackIcon Kind="User" />
+            </Button>
+
+            <TextBlock Text="Usuario" 
+                       x:Name="tbNombreUsuario"
+                       Foreground="White"
+                       VerticalAlignment="Center" 
+                       Margin="5,0,5,0"
+                       FontWeight="Bold"/>
+
+            <Button Click="Button_Logout">
+                <mat:PackIcon Kind="Logout" />
+            </Button>
+        </mah:WindowCommands>
+    </mah:MetroWindow.RightWindowCommands>
+
+    <DockPanel>
+        <Grid DockPanel.Dock="Top" >
+            <flu:Ribbon>
+                <flu:Ribbon.Menu>
+                    <flu:Backstage>
+                        <flu:BackstageTabControl>
+                            <flu:BackstageTabItem Header="Opciones" />
+                            <flu:Button Header="Cerrar" LargeIcon="/Recursos/Iconos/Salir"  />
+                        </flu:BackstageTabControl>
+                    </flu:Backstage>
+                </flu:Ribbon.Menu>
+
+
+                <flu:RibbonTabItem Header="PRESTAMOS">
+                    <flu:RibbonGroupBox x:Name="operaciones" Header="operaciones">
+                        <flu:Button LargeIcon="/Recursos/Iconos/salida.png" Header="Salida" />
+                        <flu:Button LargeIcon="/Recursos/Iconos/devolucion.png" Margin="15,0,0,0" Header="Devolucion"/>
+                    </flu:RibbonGroupBox>
+
+
+                    <flu:RibbonGroupBox x:Name="Busqueda" Header="Búsquedas">
+                        <TextBlock Text="Por número de serie" FontWeight="Bold" Margin="15,18,0,0"/>
+                        <TextBox Width="150"
+                             BorderBrush="Gray"
+                             Background="Transparent"
+                             Style="{StaticResource MahApps.Styles.TextBox}"
+                             Margin="10,0,10,0" />
+                    </flu:RibbonGroupBox>
+
+
+                    <flu:RibbonGroupBox x:Name="Listados" Header="Listados">
+                        <flu:Button LargeIcon="/Recursos/Iconos/lista1.png" Header="Pendientes" />
+                    </flu:RibbonGroupBox>
+
+                </flu:RibbonTabItem>
+
+
+                <flu:RibbonTabItem Header="ARTÍCULOS">
+                    <flu:RibbonGroupBox x:Name="Articulos" Header="Artículos">
+                        <flu:Button LargeIcon="/Recursos/Iconos/addarticulo.png" Header="Nuevo" x:Name="fbtnAddModelo" Command="{Binding ArticuloCommand}" />
+                        <flu:Button LargeIcon="/Recursos/Iconos/gesarticulo.png" Margin="15,0,0,0" Header="Editar"/>
+                        <flu:Button LargeIcon="/Recursos/Iconos/listamodelos.png" Margin="15,0,0,0" Header="Listado"/>
+                    </flu:RibbonGroupBox>
+
+                    <flu:RibbonGroupBox x:Name="ModeloArticulo" Header="Modelo Artículo">
+                        <flu:Button LargeIcon="/Recursos/Iconos/iconmodelo.png" Header="Nuevo" x:Name="fbtnAddModeloArticulo" Command="{Binding ModeloArticuloCommand}"/>
+                        
+                        <flu:Button LargeIcon="/Recursos/Iconos/gesarticulo.png" Margin="15,0,0,0" Header="Editar"/>
+                        
+                        <flu:Button LargeIcon="/Recursos/Iconos/listamodelos.png" Margin="15,0,0,0" Header="Listado"/>
+                    </flu:RibbonGroupBox>
+
+                </flu:RibbonTabItem>
+
+
+                <flu:RibbonTabItem Header="ADMINISTRACIÓN">
+                    <flu:RibbonGroupBox x:Name="GestionUsuarios" Header="Gestión Usuarios">
+                        <flu:Button LargeIcon="/Recursos/Iconos/adduser.png" Header="Nuevo" x:Name="fbtnAddUser" Command="{Binding UsuarioDialogo}" />
+                        <flu:Button LargeIcon="/Recursos/Iconos/gesusuario.png" Margin="15,0,0,0" Header="Editar"/>
+                        <flu:Button LargeIcon="/Recursos/Iconos/resetclave.png" Margin="15,0,0,0" Header="Contraseñas"/>
+                        <flu:Button LargeIcon="/Recursos/Iconos/listausuarios.png" Margin="15,0,0,0" Header="Listado"/>
+                    </flu:RibbonGroupBox>
+
+                    <flu:RibbonGroupBox x:Name="Mantenimiento" Header="Mantenimiento">
+                        <flu:Button LargeIcon="/Recursos/Iconos/delete.png" Header="Articulo" />
+                        <flu:Button LargeIcon="/Recursos/Iconos/deletemodelo.png" Margin="15,0,0,0" Header="Modelo"/>
+                        <flu:Button LargeIcon="/Recursos/Iconos/deleteuser.png" Margin="15,0,0,0" Header="Usuario"/>
+                    </flu:RibbonGroupBox>
+
+                    <flu:RibbonGroupBox x:Name="Stock" Header="STOCK" Width="50">
+                        <flu:Button Margin="5,0,0,0" LargeIcon="/Recursos/Iconos/stock.png"/>
+                    </flu:RibbonGroupBox>
+
+                </flu:RibbonTabItem>
+
+
+                <flu:RibbonTabItem Header="INVENTARIO">
+                    <flu:RibbonGroupBox x:Name="Inventario" Header="Espacios">
+                        <flu:Button LargeIcon="/Recursos/Iconos/spaces.png" Header="Espacios" />
+                        <flu:Button LargeIcon="/Recursos/Iconos/check.png" Margin="15,0,0,0" Header="Chequeo"/>
+                        <flu:Button LargeIcon="/Recursos/Iconos/espacios.png" Margin="15,0,0,0" Header="Inventario"/>
+                    </flu:RibbonGroupBox>
+
+                </flu:RibbonTabItem>
+
+
+                <flu:RibbonTabItem Header="INFORMACIÓN">
+                    <flu:RibbonGroupBox x:Name="Informacion" Header="Informes">
+                        <flu:Button LargeIcon="/Recursos/Iconos/informe.png" Header="Informes" />
+                    </flu:RibbonGroupBox>
+                    <flu:RibbonGroupBox x:Name="Graficos" Header="Gráficos" Width="50">
+                        <flu:Button LargeIcon="/Recursos/Iconos/charts.png" Header="Charts" />
+                    </flu:RibbonGroupBox>
+
+                </flu:RibbonTabItem>
+
+
+
+            </flu:Ribbon>
+        </Grid>
+
+
+        <Grid>
+
+        </Grid>
+    </DockPanel>
+</mah:MetroWindow>

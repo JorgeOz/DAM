@@ -1,0 +1,134 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RootNamespace>di.proyecto.clase._2026</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Recursos\Iconos\addarticulo.png" />
+    <None Remove="Recursos\Iconos\addarticulomvvm.png" />
+    <None Remove="Recursos\Iconos\addinventario.png" />
+    <None Remove="Recursos\Iconos\addmodelomvvm.png" />
+    <None Remove="Recursos\Iconos\adduser.png" />
+    <None Remove="Recursos\Iconos\addusermvvm.png" />
+    <None Remove="Recursos\Iconos\arbolarticulos.png" />
+    <None Remove="Recursos\Iconos\arbolmodelo.png" />
+    <None Remove="Recursos\Iconos\arbolmodelos.png" />
+    <None Remove="Recursos\Iconos\arboltipo.png" />
+    <None Remove="Recursos\Iconos\arbolusuarios.png" />
+    <None Remove="Recursos\Iconos\borrar.png" />
+    <None Remove="Recursos\Iconos\buscar.png" />
+    <None Remove="Recursos\Iconos\cerrar.png" />
+    <None Remove="Recursos\Iconos\charts.png" />
+    <None Remove="Recursos\Iconos\check.png" />
+    <None Remove="Recursos\Iconos\delete.png" />
+    <None Remove="Recursos\Iconos\deletemodelo.png" />
+    <None Remove="Recursos\Iconos\deleteuser.png" />
+    <None Remove="Recursos\Iconos\devolucion.png" />
+    <None Remove="Recursos\Iconos\editar.png" />
+    <None Remove="Recursos\Iconos\espacios.png" />
+    <None Remove="Recursos\Iconos\facebook.png" />
+    <None Remove="Recursos\Iconos\gesarticulo.png" />
+    <None Remove="Recursos\Iconos\gesarticulomvvm.png" />
+    <None Remove="Recursos\Iconos\gesusuario.png" />
+    <None Remove="Recursos\Iconos\gesusuariomvvm.png" />
+    <None Remove="Recursos\Iconos\googleplus.png" />
+    <None Remove="Recursos\Iconos\iconmodelo.png" />
+    <None Remove="Recursos\Iconos\icon_right.png" />
+    <None Remove="Recursos\Iconos\infinity.png" />
+    <None Remove="Recursos\Iconos\infinityblanco.png" />
+    <None Remove="Recursos\Iconos\informe.png" />
+    <None Remove="Recursos\Iconos\lista1.png" />
+    <None Remove="Recursos\Iconos\listaarticulos.png" />
+    <None Remove="Recursos\Iconos\listamodelos.png" />
+    <None Remove="Recursos\Iconos\listausuarios.png" />
+    <None Remove="Recursos\Iconos\matisse - copia.png" />
+    <None Remove="Recursos\Iconos\matisse.png" />
+    <None Remove="Recursos\Iconos\pass.png" />
+    <None Remove="Recursos\Iconos\perfil.png" />
+    <None Remove="Recursos\Iconos\principal.png" />
+    <None Remove="Recursos\Iconos\quitafiltro.png" />
+    <None Remove="Recursos\Iconos\resetclave.png" />
+    <None Remove="Recursos\Iconos\salida.png" />
+    <None Remove="Recursos\Iconos\spaces.png" />
+    <None Remove="Recursos\Iconos\stock.png" />
+    <None Remove="Recursos\Imagenes\escudologin5.png" />
+    <None Remove="Recursos\Imagenes\office.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Recursos\Estilos\" />
+    <Folder Include="Vista\UserControl\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Fluent.Ribbon" Version="8.0.0" />
+    <PackageReference Include="MaterialDesignThemes.MahApps" Version="5.4.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.34" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.34">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Proxies" Version="8.0.34" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.1" />
+    <PackageReference Include="MySql.EntityFrameworkCore" Version="8.0.31" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Recursos\Iconos\addarticulo.png" />
+    <Resource Include="Recursos\Iconos\addarticulomvvm.png" />
+    <Resource Include="Recursos\Iconos\addinventario.png" />
+    <Resource Include="Recursos\Iconos\addmodelomvvm.png" />
+    <Resource Include="Recursos\Iconos\adduser.png" />
+    <Resource Include="Recursos\Iconos\addusermvvm.png" />
+    <Resource Include="Recursos\Iconos\arbolarticulos.png" />
+    <Resource Include="Recursos\Iconos\arbolmodelo.png" />
+    <Resource Include="Recursos\Iconos\arbolmodelos.png" />
+    <Resource Include="Recursos\Iconos\arboltipo.png" />
+    <Resource Include="Recursos\Iconos\arbolusuarios.png" />
+    <Resource Include="Recursos\Iconos\borrar.png" />
+    <Resource Include="Recursos\Iconos\buscar.png" />
+    <Resource Include="Recursos\Iconos\cerrar.png" />
+    <Resource Include="Recursos\Iconos\charts.png" />
+    <Resource Include="Recursos\Iconos\check.png" />
+    <Resource Include="Recursos\Iconos\delete.png" />
+    <Resource Include="Recursos\Iconos\deletemodelo.png" />
+    <Resource Include="Recursos\Iconos\deleteuser.png" />
+    <Resource Include="Recursos\Iconos\devolucion.png" />
+    <Resource Include="Recursos\Iconos\editar.png" />
+    <Resource Include="Recursos\Iconos\espacios.png" />
+    <Resource Include="Recursos\Iconos\facebook.png" />
+    <Resource Include="Recursos\Iconos\gesarticulo.png" />
+    <Resource Include="Recursos\Iconos\gesarticulomvvm.png" />
+    <Resource Include="Recursos\Iconos\gesusuario.png" />
+    <Resource Include="Recursos\Iconos\gesusuariomvvm.png" />
+    <Resource Include="Recursos\Iconos\googleplus.png" />
+    <Resource Include="Recursos\Iconos\iconmodelo.png" />
+    <Resource Include="Recursos\Iconos\icon_right.png" />
+    <Resource Include="Recursos\Iconos\infinity.png" />
+    <Resource Include="Recursos\Iconos\infinityblanco.png" />
+    <Resource Include="Recursos\Iconos\informe.png" />
+    <Resource Include="Recursos\Iconos\lista1.png" />
+    <Resource Include="Recursos\Iconos\listaarticulos.png" />
+    <Resource Include="Recursos\Iconos\listamodelos.png" />
+    <Resource Include="Recursos\Iconos\listausuarios.png" />
+    <Resource Include="Recursos\Iconos\matisse - copia.png" />
+    <Resource Include="Recursos\Iconos\matisse.png" />
+    <Resource Include="Recursos\Iconos\pass.png" />
+    <Resource Include="Recursos\Iconos\perfil.png" />
+    <Resource Include="Recursos\Iconos\principal.png" />
+    <Resource Include="Recursos\Iconos\quitafiltro.png" />
+    <Resource Include="Recursos\Iconos\resetclave.png" />
+    <Resource Include="Recursos\Iconos\salida.png" />
+    <Resource Include="Recursos\Iconos\spaces.png" />
+    <Resource Include="Recursos\Iconos\stock.png" />
+    <Resource Include="Recursos\Imagenes\escudologin5.png" />
+    <Resource Include="Recursos\Imagenes\office.jpg" />
+  </ItemGroup>
+
+</Project>
