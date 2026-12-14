@@ -1,5 +1,6 @@
 package com.example.ud6_ejemplo3.datos
 
+import com.example.ud6_ejemplo3.conexion.DepartamentoServicioApi
 import com.example.ud6_ejemplo3.conexion.TrabajadoresServicioApi
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.serialization.json.Json
@@ -24,7 +25,11 @@ class TrabajadorContenedorApp : ContenedorApp {
         retrofit.create(TrabajadoresServicioApi::class.java)
     }
 
+    private val servicioRetrofitDepartamento: DepartamentoServicioApi by lazy {
+        retrofit.create(DepartamentoServicioApi::class.java)
+    }
+
     override val trabajadorRepositorio: TrabajadorRepositorio by lazy {
-        ConexionTrabajadorRepositorio(servicioRetrofit)
+        ConexionTrabajadorRepositorio(servicioRetrofit, servicioRetrofitDepartamento)
     }
 }

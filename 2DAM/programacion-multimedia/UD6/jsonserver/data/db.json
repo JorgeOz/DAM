@@ -1,13 +1,19 @@
 {
-  "$schema": "./node_modules/json-server/schema.json",
   "trabajadores": [
     {
       "id": "1",
       "nombre": "Pepe",
       "apellidos": "Gil",
-      "email": "pepegil@dam.es"
+      "email": "pepegil@dam.es",
+      "nominas": [
+        2000, 3000, 1500, 4000
+      ]
     }
   ],
+  "departamento": {
+    "id": "1",
+    "nombre": "Informática"
+  },
   "posts": [
     { "id": "1", "title": "a title", "views": 100 },
     { "id": "2", "title": "another title", "views": 200 }

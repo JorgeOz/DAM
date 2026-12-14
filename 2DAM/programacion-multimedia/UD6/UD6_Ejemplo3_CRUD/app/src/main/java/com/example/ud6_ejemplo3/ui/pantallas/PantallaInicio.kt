@@ -40,6 +40,9 @@ fun PantallaInicio(
             onTrabajadorEliminado = onTrabajadorEliminado,
             modifier = modifier.fillMaxWidth()
         )
+        is TrabajadorUIState.ObtenerDepartamentoExito -> {}
+        is TrabajadorUIState.ActualizarDepartamentoExito -> {}
+
         is TrabajadorUIState.CrearExito -> onTrabajadoresObtenidos()
         is TrabajadorUIState.ActualizarExito -> onTrabajadoresObtenidos()
         is TrabajadorUIState.EliminarExito -> onTrabajadoresObtenidos()
@@ -93,6 +96,9 @@ fun PantallaListaTrabajadores(
                     )
                     Text(
                         text = trabajador.email
+                    )
+                    Text(
+                        text = trabajador.nominas.toString()
                     )
                     HorizontalDivider()
                 }

@@ -12,5 +12,7 @@ data class Trabajador(
     @SerialName(value = "apellidos")
     val apellidos: String,
     @SerialName(value = "email")
-    val email: String
+    val email: String,
+    @SerialName(value = "nominas")
+    val nominas: List<Int> = listOf()
 )
